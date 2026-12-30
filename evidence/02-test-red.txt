@@ -1,0 +1,78 @@
+=== Commit: bce9fbf (test: add failing tests for cancel-not-started rule) ===
+=== Command: npm test (exit code: 1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (359.2995ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (21.2956ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.0925ms)
+✔ hai lịch liền kề đều được nhận (44.0126ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (46.7202ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.1167ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (52.5874ms)
+✔ hủy lịch không tồn tại trả 404 (3.667ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (372.4842ms)
+✖ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (64.1204ms)
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (63.0806ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.393
+
+✖ failing tests:
+
+test at tests\cancel-past-booking.test.js:31:1
+✖ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (64.1204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/ACER/AppData/Local/Temp/ex06-wt-red/tests/cancel-past-booking.test.js:39:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-past-booking.test.js:45:1
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (63.0806ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   6,
+      7,
+      8
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/ACER/AppData/Local/Temp/ex06-wt-red/tests/cancel-past-booking.test.js:65:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 6, 7, 8 ],
+    expected: [ 7, 8 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+=== git show --stat bce9fbf ===
+commit bce9fbfafb1bc480c07e9ed8cf1c48805c5201de
+Author: Pito <vodatt165@gmail.com>
+Date:   Wed Dec 30 12:23:22 2026 +0700
+
+    test: add failing tests for cancel-not-started rule
+
+ tests/cancel-past-booking.test.js | 71 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)

@@ -1,0 +1,33 @@
+=== Commit: 8ffb959 (feat: reject cancelling started or past bookings) ===
+=== Command: npm test (exit code: 0) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (358.9696ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (10.7161ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (13.5974ms)
+✔ hai lịch liền kề đều được nhận (24.7764ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (32.6721ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (35.6464ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (66.0163ms)
+✔ hủy lịch không tồn tại trả 404 (2.6312ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (314.0369ms)
+✔ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (33.5533ms)
+✔ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (76.3859ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 752.7921
+
+=== git diff --stat bce9fbf 8ffb959 ===
+ server/index.js        | 36 +++++++++++++++++++++++++++---------
+ src/MyBookingsView.jsx |  2 +-
+ 2 files changed, 28 insertions(+), 10 deletions(-)
+
+=== git diff bce9fbf..8ffb959 -- tests ===
+(empty - tests unchanged)

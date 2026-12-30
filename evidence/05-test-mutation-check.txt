@@ -1,0 +1,83 @@
+=== Mutation check (Thử làm hỏng) ===
+=== Temporary diff in server/cancel-booking.js ===
+diff --git a/server/cancel-booking.js b/server/cancel-booking.js
+index b892add..69f02ce 100644
+--- a/server/cancel-booking.js
++++ b/server/cancel-booking.js
+@@ -5,7 +5,7 @@ export function parseLocalDateTime(dateStr, timeStr) {
+ }
+ 
+ export function hasBookingStarted(booking, now = new Date()) {
+-  return parseLocalDateTime(booking.date, booking.startTime) <= now;
++  return false;
+ }
+ 
+ export function cancelBooking(db, bookingId, scope = 'single', now = new Date()) {
+
+=== Command: npm test (exit code: 1) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (285.8606ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (5.742ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (14.4118ms)
+✔ hai lịch liền kề đều được nhận (36.0262ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (35.5106ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.8656ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (53.7358ms)
+✔ hủy lịch không tồn tại trả 404 (3.9014ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (327.4733ms)
+✖ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (37.8446ms)
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (72.4161ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 693.9327
+
+✖ failing tests:
+
+test at tests\cancel-past-booking.test.js:31:1
+✖ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (37.8446ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/session11_btap1/ex06/app/tests/cancel-past-booking.test.js:39:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\cancel-past-booking.test.js:45:1
+✖ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (72.4161ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   6,
+      7,
+      8
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/session11_btap1/ex06/app/tests/cancel-past-booking.test.js:65:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 6, 7, 8 ],
+    expected: [ 7, 8 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

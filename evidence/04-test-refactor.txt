@@ -1,0 +1,33 @@
+=== Commit: 14e9229 (refactor: extract booking cancellation helpers) ===
+=== Command: npm test (exit code: 0) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (287.1705ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.1389ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.7263ms)
+✔ hai lịch liền kề đều được nhận (25.6585ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (39.9676ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.0956ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (31.9154ms)
+✔ hủy lịch không tồn tại trả 404 (5.2267ms)
+✔ tiêu chí 1: hủy lịch trong tương lai thì được (321.9443ms)
+✔ tiêu chí 2: hủy lịch đã bắt đầu hoặc đã qua thì bị từ chối (409), lịch vẫn "Đã đặt" (32.9684ms)
+✔ tiêu chí 3: "Hủy các buổi còn lại" chỉ hủy những buổi chưa bắt đầu (61.9698ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.3077
+
+=== git diff --stat 8ffb959 14e9229 ===
+ server/cancel-booking.js | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ server/index.js          | 44 +++-----------------------------------------
+ 2 files changed, 49 insertions(+), 41 deletions(-)
+
+=== git diff bce9fbf..14e9229 -- tests ===
+(empty - tests unchanged)

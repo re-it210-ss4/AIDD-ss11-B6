@@ -1,0 +1,22 @@
+=== Commit: c976659 (chore: initial ex06 app) ===
+=== Command: npm test ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (271.6642ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.8719ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (21.9545ms)
+✔ hai lịch liền kề đều được nhận (23.6868ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (39.6749ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (21.2206ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (61.3378ms)
+✔ hủy lịch không tồn tại trả 404 (5.2349ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 649.6479
